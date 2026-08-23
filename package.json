@@ -1,0 +1,28 @@
+{
+  "name": "godot-forge-server",
+  "version": "0.0.0-m0",
+  "description": "MCP 2026-07-28 skeleton for godot-forge with capability probe and progressive tool surface.",
+  "type": "module",
+  "bin": {
+    "godot-forge-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http --host 0.0.0.0 --port 3333",
+    "probe": "node dist/index.js --probe",
+    "smoke": "npm run build && node scripts/smoke-mcp.mjs",
+    "measure:tools": "tsx scripts/measure-tool-tokens.ts",
+    "smoke:ollama": "npm run build && node scripts/ollama-client-smoke.mjs",
+    "test": "npm run build && node scripts/test-m0.mjs && npm run measure:tools"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.3"
+  }
+}
