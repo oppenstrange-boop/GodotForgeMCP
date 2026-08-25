@@ -3,7 +3,7 @@ import { JsonRpcRequest } from "../types.js";
 
 export function startStdioServer(): void {
   const core = new McpCore();
-  let buffer: Buffer<ArrayBufferLike> = Buffer.alloc(0);
+  let buffer: Buffer = Buffer.alloc(0);
   process.stdin.on("data", async (chunk: Buffer) => {
     buffer = Buffer.concat([buffer, chunk]);
     while (true) {
